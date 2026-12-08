@@ -14,10 +14,10 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--ink);color:var(--tx);font-family:'Tajawal',Tahoma,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #stage{position:fixed;inset:0;overflow:hidden;background:#000}
-#bg{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.14);border:0;pointer-events:none}
+#bg{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.08);border:0;pointer-events:none}
 #shield{position:fixed;inset:0;z-index:2}
 #vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55)),linear-gradient(transparent 55%,rgba(0,0,0,.65))}
-#aud{position:fixed;left:0;bottom:0;width:240px;height:140px;opacity:.01;pointer-events:none;z-index:0}
+#aud{position:fixed;left:0;bottom:0;width:320px;height:320px;opacity:.01;pointer-events:none;z-index:0}
 #aud iframe{width:100%;height:100%;border:0}
 .ui{position:fixed;z-index:5;transition:opacity .6s,transform .6s}
 body.idle .hide{opacity:0;pointer-events:none}
@@ -65,7 +65,7 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 </style>
 </head>
 <body>
-<div id="stage"><iframe id="bg" allow="autoplay; encrypted-media" tabindex="-1" title="خلفية"></iframe></div>
+<div id="stage"><iframe id="bg" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="خلفية"></iframe></div>
 <div id="vig"></div><div id="shield"></div><div id="aud"></div>
 
 <header class="ui hide"><h1>المجلس</h1><p>خلفية حيّة · صوت · مؤقت</p></header>
@@ -119,13 +119,13 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 /* الخلفية */
 const bg=$('#bg');
-function setBg(id){cur.bg=id;bg.onload=()=>{listen(bg);post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);post(bg,'playVideo')};
- bg.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${id}&enablejsapi=1${org}`;render('bg')}
+function setBg(id){cur.bg=id;bg.onload=()=>{listen(bg);post(bg,'setPlaybackQuality',['hd1080']);setTimeout(()=>post(bg,'setPlaybackQuality',['hd1080']),2500);post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);post(bg,'playVideo')};
+ bg.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${id}&vq=hd1080&enablejsapi=1${org}`;render('bg')}
 function toggleBgSound(){bgMuted=!bgMuted;post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);$('#bgs').innerHTML=`<i>${bgMuted?'🔇':'🔊'}</i>صوت الخلفية`;toast(bgMuted?'صوت الخلفية مغلق':'صوت الخلفية يعمل')}
 
 /* الصوت */
 const aud=$('#aud');
-function playAudio(it){cur.au=it.id;state=-1;aud.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.title='صوت';
+function playAudio(it){cur.au=it.id;state=-1;aud.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';
  f.onload=()=>{listen(f);post(f,'setVolume',[vol]);post(f,'playVideo')};
  f.src=`https://www.youtube.com/embed/${it.id}?autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${org}`;aud.appendChild(f);
  $('#plt').textContent=it.t;$('#plk').textContent=it.k||'صوتيات';$('#pl').classList.add('on');$('#pp').textContent='⏸';render('au')}
@@ -134,6 +134,7 @@ function stopAudio(){aud.innerHTML='';cur.au=null;$('#pl').classList.remove('on'
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 addEventListener('message',e=>{if(!af()||e.source!==af().contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
  if(!d)return;
+ if(d.event==='onError'){toast('الفيديو ده مش بيسمح بالتشغيل جوه المواقع — جرّب فيديو تاني');$('#pp').textContent='▶'}
  if(d.event==='onStateChange')state=d.info;
  if(d.event==='infoDelivery'&&d.info){const i=d.info;if(typeof i.playerState==='number')state=i.playerState;
   if(i.duration){$('#dur').textContent=fmt(i.duration);$('#seek').max=Math.floor(i.duration)}
