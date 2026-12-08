@@ -5,7 +5,7 @@
 <title>المجلس — خلفيات وصوتيات</title>
 <meta name="claude:search" content="موقع عربي فاخر يعرض فيديو يوتيوب كخلفية كاملة الشاشة بدون أزرار تحكم، مع مشغل صوت منفصل للقرآن الكريم والموسيقى، ومؤقت يعمل أثناء التشغيل. يشبه شاشة خلفية حية أو راديو استرخاء. مناسب للكمبيوتر والهاتف والتلفاز.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#d9b45a;--gold2:#f3dd9c;--ink:#07080c;--glass:rgba(12,13,18,.62);--line:rgba(217,180,90,.35);--tx:#f6f1e4;--mut:#b9b2a0;
@@ -119,22 +119,25 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 /* الخلفية */
 const bg=$('#bg');
-function setBg(id){cur.bg=id;bg.onload=()=>{listen(bg);post(bg,'setPlaybackQuality',['hd1080']);setTimeout(()=>post(bg,'setPlaybackQuality',['hd1080']),2500);post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);post(bg,'playVideo')};
- bg.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${id}&vq=hd1080&enablejsapi=1${org}`;render('bg')}
+let bgReady=false,audReady=false;
+function setBg(id){cur.bg=id;if(bgReady){post(bg,'loadVideoById',[id]);render('bg');return}bg.onload=()=>{listen(bg);post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);post(bg,'playVideo')};
+ bg.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${id}&enablejsapi=1${org}`;render('bg')}
 function toggleBgSound(){bgMuted=!bgMuted;post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);$('#bgs').innerHTML=`<i>${bgMuted?'🔇':'🔊'}</i>صوت الخلفية`;toast(bgMuted?'صوت الخلفية مغلق':'صوت الخلفية يعمل')}
 
 /* الصوت */
 const aud=$('#aud');
-function playAudio(it){cur.au=it.id;state=-1;aud.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';
+function playAudio(it){cur.au=it.id;state=-1;if(af()&&audReady){const a=af();post(a,'setVolume',[vol]);post(a,'loadVideoById',[it.id]);post(a,'playVideo');clearTimeout(playAudio.h);playAudio.h=setTimeout(()=>{if(state!==1&&cur.au===it.id&&af())post(af(),'playVideo')},1500);$('#plt').textContent=it.t;$('#plk').textContent=it.k||'صوتيات';$('#pl').classList.add('on');$('#pp').textContent='⏸';render('au');return}audReady=false;aud.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';
  f.onload=()=>{listen(f);post(f,'setVolume',[vol]);post(f,'playVideo')};
  f.src=`https://www.youtube.com/embed/${it.id}?autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${org}`;aud.appendChild(f);
  $('#plt').textContent=it.t;$('#plk').textContent=it.k||'صوتيات';$('#pl').classList.add('on');$('#pp').textContent='⏸';render('au')}
 const af=()=>aud.querySelector('iframe');
-function stopAudio(){aud.innerHTML='';cur.au=null;$('#pl').classList.remove('on');render('au')}
+function stopAudio(){if(af())post(af(),'pauseVideo');state=2;cur.au=null;$('#pl').classList.remove('on');render('au')}
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-addEventListener('message',e=>{if(!af()||e.source!==af().contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
+addEventListener('message',e=>{if(e.source===bg.contentWindow){let b;try{b=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(b&&(b.event==='onReady'||b.event==='initialDelivery'||b.event==='infoDelivery'))bgReady=true;if(b&&b.event==='onStateChange'&&b.info===0){post(bg,'seekTo',[0,true]);post(bg,'playVideo')}return}
+ if(!af()||e.source!==af().contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
  if(!d)return;
- if(d.event==='onError'){toast('الفيديو ده مش بيسمح بالتشغيل جوه المواقع — جرّب فيديو تاني');$('#pp').textContent='▶'}
+ if(d.event==='onReady'||d.event==='initialDelivery'||d.event==='infoDelivery')audReady=true;
+ if(d.event==='onError'&&cur.au){toast('الفيديو ده مش بيسمح بالتشغيل جوه المواقع — جرّب فيديو تاني');$('#pp').textContent='▶'}
  if(d.event==='onStateChange')state=d.info;
  if(d.event==='infoDelivery'&&d.info){const i=d.info;if(typeof i.playerState==='number')state=i.playerState;
   if(i.duration){$('#dur').textContent=fmt(i.duration);$('#seek').max=Math.floor(i.duration)}
@@ -194,6 +197,7 @@ $('#tgo').onclick=tstart;$('#trs').onclick=treset;
 let idle;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!document.querySelector('.panel.on')&&document.activeElement.tagName!=='INPUT')document.body.classList.add('idle')},6000)};
 ['mousemove','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
 
+(function(){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';f.onload=()=>{listen(f);post(f,'setVolume',[vol])};f.src=`https://www.youtube.com/embed/${DEF.au[0].id}?autoplay=0&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${org}`;aud.appendChild(f)})();
 render('bg');render('au');setBg(cur.bg);
 </script>
 </body>
