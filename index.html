@@ -61,11 +61,11 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 .tm label{display:flex;gap:8px;align-items:center;color:var(--mut)}
 #toast{left:50%;top:40%;transform:translateX(-50%);padding:12px 22px;border-radius:14px;background:var(--glass);border:1px solid var(--line);opacity:0;pointer-events:none}
 #toast.on{opacity:1}
-@media (max-width:600px){#dock .b{min-width:62px;font-size:12px}.panel{padding:14px}}
+@media (max-width:600px){#dock .b{min-width:62px;font-size:12px;padding:6px 9px}.panel{padding:14px;max-height:68vh;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}#pl{bottom:calc(env(safe-area-inset-bottom,0px) + 96px);padding:14px}header.ui{right:14px}#badge{left:14px;padding:8px 14px}.add input[type=text],.srch input[type=text]{min-width:0}}
 </style>
 </head>
 <body>
-<div id="stage"><iframe id="bg" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="خلفية"></iframe></div>
+<div id="stage"><iframe id="bg" loading="eager" fetchpriority="high" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="خلفية"></iframe></div>
 <div id="vig"></div><div id="shield"></div><div id="aud"></div>
 
 <header class="ui hide"><h1>المجلس</h1><p>خلفية حيّة · صوت · مؤقت</p></header>
@@ -102,103 +102,295 @@ button{font:inherit;color:var(--tx);cursor:pointer}
 <div id="toast" class="ui"></div>
 
 <script>
-const $=s=>document.querySelector(s);
-const DEF={
- bg:[{id:'W4AFR67SpM8',t:'الخلفية الرئيسية'},{id:'Jf42oFtPi_k',t:'خلفية ١'},{id:'AKeUssuu3Is',t:'خلفية ٢'},{id:'EtFiQh0p0RA',t:'خلفية ٣'},{id:'LoatqsQPsu0',t:'خلفية ٤'},{id:'jfKfPfyJRdk',t:'Lofi — راديو هادئ'},{id:'4xDzrJKXOOY',t:'Synthwave — راديو'}],
- au:[{id:'zSH15dIl7D0',t:'سورة البقرة',k:'قرآن كريم'},{id:'pLP-x3JD1tw',t:'سورة الكهف',k:'قرآن كريم'}]};
-let custom={bg:[],au:[]};
-try{const s=localStorage.getItem('majlis');if(s)custom=Object.assign(custom,JSON.parse(s))}catch(e){}
-const save=()=>{try{localStorage.setItem('majlis',JSON.stringify(custom))}catch(e){}};
-const lib=k=>DEF[k].concat(custom[k].map(x=>Object.assign({c:1},x)));
-const parseId=u=>{u=(u||'').trim();const m=u.match(/(?:v=|youtu\.be\/|live\/|embed\/|shorts\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);return m&&m[1]};
-let cur={bg:'W4AFR67SpM8',au:null},bgMuted=true,vol=80,loopOn=true,state=-1;
-const org=(()=>{try{return location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):''}catch(e){return''}})();
-const post=(f,fn,args)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}};
-const listen=f=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}};
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+'use strict';
+const $ = (s) => document.querySelector(s);
+const DEF = {
+  bg: [
+    {id:'W4AFR67SpM8',t:'البث المباشر — الخلفية الافتراضية'}, {id:'Jf42oFtPi_k',t:'خلفية ١'},
+    {id:'AKeUssuu3Is',t:'خلفية ٢'}, {id:'EtFiQh0p0RA',t:'خلفية ٣'},
+    {id:'LoatqsQPsu0',t:'خلفية ٤'}, {id:'jfKfPfyJRdk',t:'Lofi — راديو هادئ'},
+    {id:'4xDzrJKXOOY',t:'Synthwave — راديو'}
+  ],
+  au: [
+    {id:'zSH15dIl7D0',t:'سورة البقرة',k:'قرآن كريم'},
+    {id:'pLP-x3JD1tw',t:'سورة الكهف',k:'قرآن كريم'}
+  ]
+};
+let custom = {bg:[], au:[]};
+try {
+  const saved = JSON.parse(localStorage.getItem('majlis') || '{}');
+  custom.bg = Array.isArray(saved.bg) ? saved.bg : [];
+  custom.au = Array.isArray(saved.au) ? saved.au : [];
+} catch (_) {}
+const save = () => { try { localStorage.setItem('majlis', JSON.stringify(custom)); } catch (_) { toast('تعذر الحفظ على هذا المتصفح'); } };
+const lib = (k) => DEF[k].concat(custom[k].map(x => Object.assign({c:1}, x)));
+const parseId = (value) => {
+  const u = (value || '').trim();
+  const m = u.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/(?:live|embed|shorts)\/)([\w-]{11})/) || u.match(/^([\w-]{11})$/);
+  return m ? m[1] : null;
+};
+const DEFAULT_BG_URL = 'https://www.youtube.com/live/W4AFR67SpM8?si=8OhRwgWh0IGLv5g4';
+const DEFAULT_BG_ID = parseId(DEFAULT_BG_URL);
+let cur = {bg:DEFAULT_BG_ID, au:null}, bgMuted = true, vol = 80, loopOn = true, state = -1;
+const originParam = (() => {
+  try { return location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : ''; }
+  catch (_) { return ''; }
+})();
+const post = (frame, func, args=[]) => {
+  try { if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({event:'command',func,args}), '*'); }
+  catch (_) {}
+};
+const listen = (frame) => {
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}), '*');
+    ['onReady','onStateChange','onError'].forEach(name => post(frame,'addEventListener',[name]));
+    post(frame,'addEventListener',['onPlaybackQualityChange']);
+  } catch (_) {}
+};
+const toast = (message) => {
+  const el = $('#toast'); el.textContent = message; el.classList.add('on');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('on'), 2400);
+};
+const bg = $('#bg');
+const aud = $('#aud');
+let bgReady = false, audReady = false, seeking = false;
+const af = () => aud.querySelector('iframe');
+const fmt = (seconds) => {
+  const n = Math.max(0, Math.floor(Number(seconds) || 0));
+  return Math.floor(n/60) + ':' + String(n%60).padStart(2,'0');
+};
+function setupBg() {
+  // ابدأ فور تحميل إطار الخلفية، بدون مؤقت أو انتظار إضافي.
+  listen(bg);
+  post(bg, bgMuted ? 'mute' : 'unMute');
+  if (!bgMuted) post(bg,'setVolume',[60]);
+  post(bg,'playVideo');
+}
+function setBg(id) {
+  if (!id) return;
+  cur.bg = id;
+  bgReady = false;
+  bg.onload = setupBg;
+  bg.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${encodeURIComponent(id)}&enablejsapi=1${originParam}`;
+  render('bg');
+}
+function toggleBgSound() {
+  bgMuted = !bgMuted;
+  post(bg, bgMuted ? 'mute' : 'unMute');
+  if (!bgMuted) post(bg,'setVolume',[60]);
+  $('#bgs').innerHTML = `<i>${bgMuted?'🔇':'🔊'}</i>صوت الخلفية`;
+  toast(bgMuted ? 'صوت الخلفية مغلق' : 'صوت الخلفية يعمل');
+}
+function updateAudioTitle(item) {
+  $('#plt').textContent = item.t;
+  $('#plk').textContent = item.k || 'صوتيات';
+  $('#pl').classList.add('on');
+  $('#pp').textContent = '⏸';
+}
+function playAudio(item) {
+  if (!item || !item.id) return;
+  cur.au = item.id; state = -1;
+  let frame = af();
+  if (frame && audReady) {
+    post(frame,'setVolume',[vol]);
+    post(frame,'loadVideoById',[item.id]);
+    post(frame,'playVideo');
+  } else {
+    audReady = false;
+    aud.innerHTML = '';
+    frame = document.createElement('iframe');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.title = 'مشغل الصوت';
+    frame.onload = () => {
+      listen(frame);
+      if (af() !== frame) return;
+      post(frame,'setVolume',[vol]);
+      post(frame,'playVideo');
+    };
+    frame.src = `https://www.youtube.com/embed/${encodeURIComponent(item.id)}?autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${originParam}`;
+    aud.appendChild(frame);
+  }
+  updateAudioTitle(item); render('au');
+}
+function stopAudio() {
+  if (af()) post(af(),'stopVideo');
+  state = 2; cur.au = null; audReady = false;
+  $('#pl').classList.remove('on'); $('#pp').textContent = '▶';
+  $('#cur').textContent = '0:00'; $('#dur').textContent = '0:00'; $('#seek').value = 0;
+  render('au');
+}
+function handlePlayerMessage(event) {
+  const isBg = event.source === bg.contentWindow;
+  const audioFrame = af();
+  if (!isBg && (!audioFrame || event.source !== audioFrame.contentWindow)) return;
+  let data;
+  try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; }
+  catch (_) { return; }
+  if (!data || typeof data !== 'object') return;
+  if (isBg) {
+    if (data.event === 'onReady') {
+      bgReady = true;
+      post(bg, bgMuted ? 'mute' : 'unMute');
+      if (!bgMuted) post(bg,'setVolume',[60]);
+      post(bg,'playVideo');
+    }
+    if (data.event === 'initialDelivery' || data.event === 'infoDelivery') bgReady = true;
+    if (data.event === 'onError') toast('تعذر تشغيل الخلفية؛ جرّب رابط فيديو آخر');
+    if (data.event === 'onStateChange' && data.info === 0) {
+      post(bg,'seekTo',[0,true]); post(bg,'playVideo');
+    }
+    return;
+  }
+  if (data.event === 'onReady' || data.event === 'initialDelivery' || data.event === 'infoDelivery') audReady = true;
+  if (data.event === 'onError') {
+    toast('الفيديو لا يسمح بالتشغيل داخل المواقع أو غير متاح');
+    $('#pp').textContent = '▶'; state = -1; return;
+  }
+  if (data.event === 'onStateChange') state = data.info;
+  if (data.event === 'infoDelivery' && data.info) {
+    const info = data.info;
+    if (typeof info.playerState === 'number') state = info.playerState;
+    if (Number(info.duration) > 0) { $('#dur').textContent = fmt(info.duration); $('#seek').max = Math.floor(info.duration); }
+    if (typeof info.currentTime === 'number' && !seeking) {
+      $('#cur').textContent = fmt(info.currentTime); $('#seek').value = Math.floor(info.currentTime);
+    }
+  }
+  $('#pp').textContent = state === 1 ? '⏸' : '▶';
+  if (state === 0 && loopOn && af()) {
+    post(af(),'seekTo',[0,true]); setTimeout(() => post(af(),'playVideo'),150);
+  }
+}
+addEventListener('message', handlePlayerMessage);
+$('#seek').addEventListener('input', e => { seeking = true; $('#cur').textContent = fmt(e.target.value); });
+$('#seek').addEventListener('change', e => { if (af()) post(af(),'seekTo',[Number(e.target.value),true]); seeking = false; });
+$('#pp').onclick = () => {
+  if (!af()) return;
+  if (state === 1) { post(af(),'pauseVideo'); state = 2; $('#pp').textContent = '▶'; }
+  else { post(af(),'playVideo'); state = 1; $('#pp').textContent = '⏸'; }
+};
+$('#vol').oninput = e => { vol = Number(e.target.value); if (af()) post(af(),'setVolume',[vol]); };
+$('#loop').onclick = () => { loopOn = !loopOn; $('#loop').classList.toggle('on',loopOn); toast(loopOn?'التكرار مفعّل':'التكرار متوقف'); };
+$('#loop').classList.add('on');
+$('#stop').onclick = stopAudio;
 
-/* الخلفية */
-const bg=$('#bg');
-let bgReady=false,audReady=false;
-function setBg(id){cur.bg=id;if(bgReady){post(bg,'loadVideoById',[id]);render('bg');return}bg.onload=()=>{listen(bg);post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);post(bg,'playVideo')};
- bg.src=`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${id}&enablejsapi=1${org}`;render('bg')}
-function toggleBgSound(){bgMuted=!bgMuted;post(bg,bgMuted?'mute':'unMute');if(!bgMuted)post(bg,'setVolume',[60]);$('#bgs').innerHTML=`<i>${bgMuted?'🔇':'🔊'}</i>صوت الخلفية`;toast(bgMuted?'صوت الخلفية مغلق':'صوت الخلفية يعمل')}
-
-/* الصوت */
-const aud=$('#aud');
-function playAudio(it){cur.au=it.id;state=-1;if(af()&&audReady){const a=af();post(a,'setVolume',[vol]);post(a,'loadVideoById',[it.id]);post(a,'playVideo');clearTimeout(playAudio.h);playAudio.h=setTimeout(()=>{if(state!==1&&cur.au===it.id&&af())post(af(),'playVideo')},1500);$('#plt').textContent=it.t;$('#plk').textContent=it.k||'صوتيات';$('#pl').classList.add('on');$('#pp').textContent='⏸';render('au');return}audReady=false;aud.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';
- f.onload=()=>{listen(f);post(f,'setVolume',[vol]);post(f,'playVideo')};
- f.src=`https://www.youtube.com/embed/${it.id}?autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${org}`;aud.appendChild(f);
- $('#plt').textContent=it.t;$('#plk').textContent=it.k||'صوتيات';$('#pl').classList.add('on');$('#pp').textContent='⏸';render('au')}
-const af=()=>aud.querySelector('iframe');
-function stopAudio(){if(af())post(af(),'pauseVideo');state=2;cur.au=null;$('#pl').classList.remove('on');render('au')}
-const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-addEventListener('message',e=>{if(e.source===bg.contentWindow){let b;try{b=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(b&&(b.event==='onReady'||b.event==='initialDelivery'||b.event==='infoDelivery'))bgReady=true;if(b&&b.event==='onStateChange'&&b.info===0){post(bg,'seekTo',[0,true]);post(bg,'playVideo')}return}
- if(!af()||e.source!==af().contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
- if(!d)return;
- if(d.event==='onReady'||d.event==='initialDelivery'||d.event==='infoDelivery')audReady=true;
- if(d.event==='onError'&&cur.au){toast('الفيديو ده مش بيسمح بالتشغيل جوه المواقع — جرّب فيديو تاني');$('#pp').textContent='▶'}
- if(d.event==='onStateChange')state=d.info;
- if(d.event==='infoDelivery'&&d.info){const i=d.info;if(typeof i.playerState==='number')state=i.playerState;
-  if(i.duration){$('#dur').textContent=fmt(i.duration);$('#seek').max=Math.floor(i.duration)}
-  if(typeof i.currentTime==='number'&&!seeking){$('#cur').textContent=fmt(i.currentTime);$('#seek').value=Math.floor(i.currentTime)}}
- $('#pp').textContent=state===1?'⏸':'▶';
- if(state===0&&loopOn){post(af(),'seekTo',[0,true]);post(af(),'playVideo')}});
-let seeking=false;
-$('#seek').addEventListener('input',e=>{seeking=true;$('#cur').textContent=fmt(e.target.value)});
-$('#seek').addEventListener('change',e=>{post(af(),'seekTo',[+e.target.value,true]);seeking=false});
-$('#pp').onclick=()=>{if(!af())return;if(state===1){post(af(),'pauseVideo');state=2;$('#pp').textContent='▶'}else{post(af(),'playVideo');state=1;$('#pp').textContent='⏸'}};
-$('#vol').oninput=e=>{vol=+e.target.value;if(af())post(af(),'setVolume',[vol])};
-$('#loop').onclick=()=>{loopOn=!loopOn;$('#loop').classList.toggle('on',loopOn)};$('#loop').classList.add('on');
-$('#stop').onclick=stopAudio;
-
-/* القوائم */
-function render(k){const box=$('#p-'+k+' .list');box.innerHTML='';const q=($('#p-'+k+' .srch input').value||'').trim().toLowerCase();let n=0;
- lib(k).forEach((it,i)=>{if(q&&!((it.t+' '+(it.k||'')).toLowerCase().includes(q)))return;n++;const b=document.createElement('button');b.className='it'+(cur[k]===it.id?' on':'');
-  const s=document.createElement('span');s.textContent=it.t;if(k==='au'){const m=document.createElement('small');m.textContent=it.k||'صوتيات';s.appendChild(m)}
-  b.appendChild(s);
-  if(it.c){const x=document.createElement('span');x.className='x';x.textContent='✕';x.onclick=ev=>{ev.stopPropagation();custom[k].splice(i-DEF[k].length,1);save();render(k)};b.appendChild(x)}
-  b.onclick=()=>k==='bg'?setBg(it.id):playAudio(it);box.appendChild(b)});
- if(!n){const e=document.createElement('div');e.className='empty';e.textContent='لا نتائج في القائمة — اضغط «يوتيوب» للبحث هناك ثم الصق الرابط بالأسفل';box.appendChild(e)}}
-['bg','au'].forEach(k=>{const p=$('#p-'+k);p.querySelector('.add button').onclick=()=>{const inp=p.querySelector('input'),id=parseId(inp.value);
- if(!id){toast('الرابط غير صحيح');return}
- const it=k==='bg'?{id,t:'خلفية مضافة '+(custom.bg.length+1)}:{id,t:'صوت مضاف '+(custom.au.length+1),k:'صوتيات'};
- custom[k].push(it);save();inp.value='';k==='bg'?setBg(id):playAudio(it)}});
-
-/* البحث */
-const SUG={bg:['طبيعة 4K استرخاء','مطر هادئ','مدفأة نار','شلالات','أمواج البحر','مدينة ليلاً'],au:['سورة يس العفاسي','سورة الملك','سورة الرحمن','ماهر المعيقلي','السديس','أذكار الصباح','موسيقى هادئة']};
-const yt=q=>{try{window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')}catch(e){}toast('افتح الفيديو في يوتيوب وانسخ رابطه ثم الصقه في خانة الإضافة')};
-['bg','au'].forEach(k=>{const p=$('#p-'+k),inp=p.querySelector('.srch input');inp.oninput=()=>render(k);
- p.querySelector('.srch button').onclick=()=>{const v=inp.value.trim();v?yt(v):toast('اكتب كلمة البحث')};
- const ch=p.querySelector('.chips');SUG[k].forEach(s=>{const b=document.createElement('button');b.className='b';b.textContent=s;b.onclick=()=>yt(s);ch.appendChild(b)})});
+/* القوائم والإضافة */
+function render(k) {
+  const box = $('#p-'+k+' .list'); box.innerHTML = '';
+  const q = ($('#p-'+k+' .srch input').value || '').trim().toLocaleLowerCase();
+  let count = 0;
+  lib(k).forEach((item,index) => {
+    if (q && !(item.t+' '+(item.k||'')).toLocaleLowerCase().includes(q)) return;
+    count++;
+    const button = document.createElement('button');
+    button.className = 'it' + (cur[k] === item.id ? ' on' : '');
+    const label = document.createElement('span'); label.textContent = item.t;
+    if (k === 'au') { const small = document.createElement('small'); small.textContent = item.k || 'صوتيات'; label.appendChild(small); }
+    button.appendChild(label);
+    if (item.c) {
+      const remove = document.createElement('span'); remove.className = 'x'; remove.textContent = '✕'; remove.title = 'حذف';
+      remove.onclick = ev => { ev.stopPropagation(); const customIndex = index - DEF[k].length; if (customIndex >= 0) custom[k].splice(customIndex,1); save(); render(k); };
+      button.appendChild(remove);
+    }
+    button.onclick = () => k === 'bg' ? setBg(item.id) : playAudio(item);
+    box.appendChild(button);
+  });
+  if (!count) { const empty = document.createElement('div'); empty.className='empty'; empty.textContent='لا توجد نتائج — ابحث في يوتيوب ثم الصق الرابط بالأسفل'; box.appendChild(empty); }
+}
+['bg','au'].forEach(k => {
+  const panel = $('#p-'+k);
+  panel.querySelector('.add button').onclick = () => {
+    const input = panel.querySelector('.add input'); const id = parseId(input.value);
+    if (!id) { toast('الرابط غير صحيح؛ الصق رابط فيديو YouTube كاملًا'); return; }
+    const item = k === 'bg'
+      ? {id,t:'خلفية مضافة '+(custom.bg.length+1)}
+      : {id,t:'صوت مضاف '+(custom.au.length+1),k:'صوتيات'};
+    custom[k].push(item); save(); input.value = '';
+    if (k === 'bg') setBg(id); else playAudio(item);
+  };
+});
+const SUG = {
+  bg:['طبيعة 4K استرخاء','مطر هادئ','مدفأة نار','شلالات','أمواج البحر','مدينة ليلاً'],
+  au:['سورة يس العفاسي','سورة الملك','سورة الرحمن','ماهر المعيقلي','السديس','أذكار الصباح','موسيقى هادئة']
+};
+const yt = query => {
+  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
+  const win = window.open(url,'_blank');
+  if (!win) location.href = url;
+  toast('افتح الفيديو وانسخ رابطه ثم الصقه في خانة الإضافة');
+};
+['bg','au'].forEach(k => {
+  const panel=$('#p-'+k), input=panel.querySelector('.srch input');
+  input.oninput=()=>render(k);
+  panel.querySelector('.srch button').onclick=()=>{ const q=input.value.trim(); q ? yt(q) : toast('اكتب كلمة البحث أولاً'); };
+  const chips=panel.querySelector('.chips');
+  SUG[k].forEach(term=>{const b=document.createElement('button');b.className='b';b.textContent=term;b.onclick=()=>yt(term);chips.appendChild(b);});
+});
 
 /* اللوحات */
-function openP(k){const p=$('#p-'+k),was=p.classList.contains('on');document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));if(!was)p.classList.add('on')}
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openP(b.dataset.p));
+function openP(k) {
+  const panel=$('#p-'+k), was=panel.classList.contains('on');
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  if (!was) panel.classList.add('on');
+  wake();
+}
+document.querySelectorAll('[data-p]').forEach(button=>button.onclick=()=>openP(button.dataset.p));
 $('#bgs').onclick=toggleBgSound;
-$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){toast('ملء الشاشة غير مدعوم هنا')}};
+$('#fs').onclick=async()=>{
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else toast('ملء الشاشة غير مدعوم في هذا المتصفح');
+  } catch (_) { toast('ملء الشاشة غير مدعوم هنا'); }
+};
 
 /* المؤقت */
-let remain=0,end=0,tint=null,total=0;
-const pr=$('#presets');[15,30,60,120].forEach(m=>{const b=document.createElement('button');b.className='b';b.textContent=m+' د';b.onclick=()=>{$('#mins').value=m};pr.appendChild(b)});
-const tfmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(c).padStart(2,'0')};
-function tshow(){$('#badge').textContent=tfmt(remain)}
-function tstart(){if(!tint&&remain<=0){const m=+$('#mins').value;if(!m||m<1){toast('اكتب عدد الدقائق');return}remain=Math.round(m*60)}
- if(tint){clearInterval(tint);tint=null;$('#tgo').textContent='▶ استكمال';return}
- end=Date.now()+remain*1000;$('#badge').classList.add('on');$('#tgo').textContent='⏸ إيقاف مؤقت';tshow();
- tint=setInterval(()=>{remain=Math.max(0,Math.ceil((end-Date.now())/1000));tshow();if(remain<=0){clearInterval(tint);tint=null;tdone()}},250)}
-function treset(){clearInterval(tint);tint=null;remain=0;$('#badge').classList.remove('on');$('#tgo').textContent='▶ ابدأ'}
-function tdone(){$('#tgo').textContent='▶ ابدأ';chime();if($('#tstop').checked&&af()){post(af(),'pauseVideo');state=2;$('#pp').textContent='▶'}toast('انتهى الوقت ⏱');setTimeout(()=>$('#badge').classList.remove('on'),4000)}
-function chime(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[880,1175,1480].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.35;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.start(t);o.stop(t+.7)})}catch(e){}}
-$('#tgo').onclick=tstart;$('#trs').onclick=treset;
+let remain=0,end=0,tint=null;
+const presets=$('#presets');
+[15,30,60,120].forEach(minutes=>{const b=document.createElement('button');b.className='b';b.textContent=minutes+' د';b.onclick=()=>{$('#mins').value=minutes;};presets.appendChild(b);});
+const tfmt=seconds=>{const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');};
+function tshow(){ $('#badge').textContent=tfmt(remain); }
+function tstart(){
+  if (tint) { clearInterval(tint); tint=null; $('#tgo').textContent='▶ استكمال'; return; }
+  if (remain<=0) { const minutes=Number($('#mins').value); if (!Number.isFinite(minutes)||minutes<1||minutes>600) {toast('اكتب مدة من دقيقة إلى 600 دقيقة');return;} remain=Math.round(minutes*60); }
+  end=Date.now()+remain*1000; $('#badge').classList.add('on'); $('#tgo').textContent='⏸ إيقاف مؤقت'; tshow();
+  tint=setInterval(()=>{remain=Math.max(0,Math.ceil((end-Date.now())/1000));tshow();if(remain<=0){clearInterval(tint);tint=null;tdone();}},250);
+}
+function treset(){clearInterval(tint);tint=null;remain=0;$('#badge').classList.remove('on');$('#tgo').textContent='▶ ابدأ';}
+function tdone(){
+  $('#tgo').textContent='▶ ابدأ'; chime();
+  if ($('#tstop').checked && af()) {post(af(),'pauseVideo');state=2;$('#pp').textContent='▶';}
+  toast('انتهى الوقت ⏱'); setTimeout(()=>$('#badge').classList.remove('on'),4000);
+}
+function chime(){
+  try {
+    const AudioCtx=window.AudioContext||window.webkitAudioContext; if(!AudioCtx)return;
+    const context=new AudioCtx();
+    [880,1175,1480].forEach((frequency,index)=>{
+      const oscillator=context.createOscillator(),gain=context.createGain();
+      oscillator.frequency.value=frequency;oscillator.connect(gain);gain.connect(context.destination);
+      const time=context.currentTime+index*.35;
+      gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.22,time+.05);gain.gain.exponentialRampToValueAtTime(.0001,time+.6);
+      oscillator.start(time);oscillator.stop(time+.7);
+    });
+    setTimeout(()=>context.close(),1800);
+  } catch (_) {}
+}
+$('#tgo').onclick=tstart; $('#trs').onclick=treset;
 
-/* حماية + إخفاء تلقائي */
-['contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!=='INPUT')e.preventDefault()}));
-let idle;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!document.querySelector('.panel.on')&&document.activeElement.tagName!=='INPUT')document.body.classList.add('idle')},6000)};
-['mousemove','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
-
-(function(){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.title='صوت';f.onload=()=>{listen(f);post(f,'setVolume',[vol])};f.src=`https://www.youtube.com/embed/${DEF.au[0].id}?autoplay=0&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${org}`;aud.appendChild(f)})();
-render('bg');render('au');setBg(cur.bg);
+/* إخفاء الواجهة تلقائيًا */
+let idleTimer;
+function wake(){
+  document.body.classList.remove('idle'); clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{
+    const focused=document.activeElement && document.activeElement.tagName==='INPUT';
+    if(!document.querySelector('.panel.on')&&!focused)document.body.classList.add('idle');
+  },6000);
+}
+['mousemove','touchstart','keydown','click'].forEach(name=>addEventListener(name,wake,{passive:true}));
+['contextmenu','dragstart'].forEach(name=>document.addEventListener(name,event=>{if(event.target.tagName!=='INPUT'&&event.target.tagName!=='TEXTAREA')event.preventDefault();}));
+wake();
+render('bg'); render('au'); setBg(cur.bg);
 </script>
 </body>
 </html>
