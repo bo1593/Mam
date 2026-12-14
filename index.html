@@ -1,396 +1,1682 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<title>المجلس — خلفيات وصوتيات</title>
-<meta name="claude:search" content="موقع عربي فاخر يعرض فيديو يوتيوب كخلفية كاملة الشاشة بدون أزرار تحكم، مع مشغل صوت منفصل للقرآن الكريم والموسيقى، ومؤقت يعمل أثناء التشغيل. يشبه شاشة خلفية حية أو راديو استرخاء. مناسب للكمبيوتر والهاتف والتلفاز.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#d9b45a;--gold2:#f3dd9c;--ink:#07080c;--glass:rgba(12,13,18,.62);--line:rgba(217,180,90,.35);--tx:#f6f1e4;--mut:#b9b2a0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:var(--ink);color:var(--tx);font-family:'Tajawal',Tahoma,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
-#stage{position:fixed;inset:0;overflow:hidden;background:#000}
-#bg{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.08);border:0;pointer-events:none}
-#shield{position:fixed;inset:0;z-index:2}
-#vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55)),linear-gradient(transparent 55%,rgba(0,0,0,.65))}
-#aud{position:fixed;left:0;bottom:0;width:320px;height:320px;opacity:.01;pointer-events:none;z-index:0}
-#aud iframe{width:100%;height:100%;border:0}
-.ui{position:fixed;z-index:5;transition:opacity .6s,transform .6s}
-body.idle .hide{opacity:0;pointer-events:none}
-body.idle{cursor:none}
-header.ui{top:calc(env(safe-area-inset-top,0px) + 18px);right:22px}
-header h1{margin:0;font:700 clamp(24px,4vw,44px) 'Amiri',serif;color:var(--gold2);text-shadow:0 2px 18px #000}
-header p{margin:2px 0 0;color:var(--mut);font-size:clamp(12px,1.6vw,16px)}
-#badge{top:calc(env(safe-area-inset-top,0px) + 18px);left:22px;padding:10px 20px;border-radius:40px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:700 clamp(20px,3vw,32px) 'Tajawal',monospace;color:var(--gold2);letter-spacing:2px;display:none;direction:ltr}
-#badge.on{display:block}
-#pl{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);transform:translateX(-50%);width:min(560px,92vw);padding:18px 22px;border-radius:26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:none}
-#pl.on{display:block}
-#pl .k{font-size:13px;color:var(--gold);letter-spacing:1px}
-#pl .t{font:700 clamp(22px,3.4vw,30px) 'Amiri',serif;margin:2px 0 12px;color:var(--tx)}
-.bar{display:flex;align-items:center;gap:10px;direction:ltr;font-size:13px;color:var(--mut)}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.18);outline-offset:6px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid #000}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid #000}
-.row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-button{font:inherit;color:var(--tx);cursor:pointer}
-.b{min-height:48px;padding:8px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:16px;transition:background .2s,transform .15s}
-.b:hover{background:rgba(217,180,90,.2)}
-.b:active{transform:scale(.96)}
-.b.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border-color:transparent;font-weight:700}
-.play{width:64px;height:64px;border-radius:50%;padding:0;font-size:26px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;border:0;box-shadow:0 6px 24px rgba(217,180,90,.4)}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-#dock{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:96vw;overflow-x:auto}
-#dock .b{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;min-width:72px;padding:6px 12px}
-#dock .b i{font-style:normal;font-size:22px}
-.panel{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);transform:translateX(-50%);width:min(640px,94vw);max-height:62vh;display:none;flex-direction:column;border-radius:26px;background:rgba(10,11,16,.88);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:18px;box-shadow:0 20px 70px rgba(0,0,0,.7);z-index:6}
-.panel.on{display:flex}
-.panel h3{margin:0 0 12px;font:700 24px 'Amiri',serif;color:var(--gold2)}
-.list{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:2px}
-.it{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:right;padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);min-height:64px}
-.it:hover{border-color:var(--gold)}
-.it.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font-weight:700}
-.it small{display:block;color:inherit;opacity:.7;font-size:12px}
-.it .x{opacity:.7;padding:4px 8px}
-.add,.srch{display:flex;gap:8px;margin-top:12px}.srch{margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.chips .b{min-height:36px;padding:4px 12px;font-size:13px}.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:18px}
-.add input[type=text],.srch input[type=text],.tm input[type=number]{flex:1;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);font:inherit;user-select:text;-webkit-user-select:text;direction:ltr;text-align:left}
-.tm{display:flex;flex-direction:column;gap:12px}
-.tm label{display:flex;gap:8px;align-items:center;color:var(--mut)}
-#toast{left:50%;top:40%;transform:translateX(-50%);padding:12px 22px;border-radius:14px;background:var(--glass);border:1px solid var(--line);opacity:0;pointer-events:none}
-#toast.on{opacity:1}
-@media (max-width:600px){#dock .b{min-width:62px;font-size:12px;padding:6px 9px}.panel{padding:14px;max-height:68vh;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}#pl{bottom:calc(env(safe-area-inset-bottom,0px) + 96px);padding:14px}header.ui{right:14px}#badge{left:14px;padding:8px 14px}.add input[type=text],.srch input[type=text]{min-width:0}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>أجواء | مشغل الخلفية الدافئة والقرآن الكريم (PS4 & Web)</title>
+  <style>
+    /* ==========================================================================
+       1. PURE LIGHTWEIGHT CSS (ZERO EXTERNAL DEPENDENCIES FOR INSTANT PS4 LOAD)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #07090f;
+      color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    /* Fullscreen Non-Interactive Video Engine */
+    #bg-video-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #0a0c14;
+    }
+
+    /* Cover aspect ratio for YouTube IFrame without black bars */
+    #bg-yt-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;
+      min-height: 100vh;
+      min-width: 177.77vh;
+      -webkit-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    #bg-yt-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none;
+    }
+
+    #bg-html5-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Fallback Warm Animated Glow if video is loading or offline */
+    #bg-warm-fallback {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 85%, rgba(217, 119, 6, 0.25) 0%, rgba(124, 45, 18, 0.15) 45%, #07090f 90%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Shield Layer: Blocks all clicks/touches on video & prevents YouTube menus */
+    #interaction-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      background: linear-gradient(to bottom, rgba(7, 9, 15, 0.35) 0%, rgba(7, 9, 15, 0.1) 50%, rgba(7, 9, 15, 0.65) 100%);
+      pointer-events: auto;
+    }
+
+    /* PS4-Optimized Solid/Semi-Transparent Panels (No heavy GPU blur) */
+    .ps4-panel {
+      background-color: rgba(15, 19, 29, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .ps4-pill {
+      background-color: rgba(15, 19, 29, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+    }
+
+    /* Focus Ring for PS4 Controller D-Pad Navigation */
+    button:focus, input:focus, label:focus {
+      outline: 2px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      color: inherit;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & ZEN MODE
+       ========================================================================== */
+    #top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #f1f5f9;
+    }
+
+    .action-btn:hover {
+      background-color: rgba(30, 41, 59, 0.95);
+    }
+
+    .action-btn.accent-btn {
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .action-btn.lite-active {
+      background-color: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    #exit-zen-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 30;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       3. BACKGROUND SETTINGS DRAWER
+       ========================================================================== */
+    #bg-drawer {
+      position: fixed;
+      top: 74px;
+      right: 20px;
+      z-index: 25;
+      width: 360px;
+      max-width: calc(100vw - 40px);
+      max-height: calc(100vh - 210px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .close-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+    }
+
+    .bg-audio-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bg-audio-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .scene-item {
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scene-item.active {
+      background-color: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .scene-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .scene-item-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .badge-active {
+      font-size: 10px;
+      font-weight: 700;
+      background-color: #f59e0b;
+      color: #090d16;
+      padding: 2px 8px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .text-input {
+      flex: 1;
+      background-color: rgba(7, 9, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #ffffff;
+      font-family: inherit;
+    }
+
+    .primary-small-btn {
+      background-color: #f59e0b;
+      color: #090d16;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       4. INDEPENDENT AUDIO PLAYER DOCK (BOTTOM)
+       ========================================================================== */
+    #audio-player-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 820px;
+      z-index: 22;
+    }
+
+    #audio-playlist-drawer {
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-btn {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background-color: #f59e0b;
+      color: #090d16;
+    }
+
+    #audio-tracks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+
+    .track-row {
+      width: 100%;
+      text-align: right;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .track-row.active {
+      background-color: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .track-row-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fcd34d;
+      flex-shrink: 0;
+    }
+
+    .player-main-card {
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .track-info-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-dot-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .source-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    #current-track-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #current-track-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Transport Buttons */
+    .transport-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .ctrl-btn:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    #play-pause-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: #f59e0b;
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #play-pause-btn:hover {
+      background-color: #fbbf24;
+    }
+
+    .player-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vol-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    /* Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 15px;
+      width: 15px;
+      border-radius: 50%;
+      background: #f59e0b;
+      margin-top: -4.5px;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      font-size: 11px;
+      font-family: monospace;
+      color: #cbd5e1;
+    }
+
+    #audio-seek-slider {
+      flex: 1;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      z-index: 40;
+      padding: 8px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+      pointer-events: none;
+    }
+
+    #audio-yt-hidden-wrapper {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .vol-pill {
+        display: none;
+      }
+      .skip-btn {
+        display: none;
+      }
+      .brand-subtitle {
+        max-width: 140px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div id="stage"><iframe id="bg" loading="eager" fetchpriority="high" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title="خلفية"></iframe></div>
-<div id="vig"></div><div id="shield"></div><div id="aud"></div>
 
-<header class="ui hide"><h1>المجلس</h1><p>خلفية حيّة · صوت · مؤقت</p></header>
-<div id="badge" class="ui" aria-live="off">00:00</div>
-
-<section id="pl" class="ui hide">
-  <div class="k" id="plk">قرآن كريم</div><div class="t" id="plt">—</div>
-  <div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" step="1" aria-label="التقدم"><span id="dur">0:00</span></div>
-  <div class="row">
-    <button class="b" id="loop" title="تكرار">🔁 تكرار</button>
-    <button class="b play" id="pp" aria-label="تشغيل / إيقاف">⏸</button>
-    <button class="b" id="stop">⏹ إغلاق</button>
+  <!-- 1. FULLSCREEN PROTECTED BACKGROUND VIDEO -->
+  <div id="bg-video-wrapper">
+    <div id="bg-warm-fallback"></div>
+    <div id="bg-yt-container">
+      <div id="bg-yt-player"></div>
+    </div>
+    <video id="bg-html5-video" class="hidden" autoplay loop muted playsinline></video>
   </div>
-  <div class="row"><span>🔈</span><input type="range" id="vol" min="0" max="100" value="80" style="max-width:240px" aria-label="مستوى الصوت"><span>🔊</span></div>
-</section>
 
-<aside class="ui panel" id="p-bg"><h3>الخلفيات</h3><div class="srch"><input type="text" placeholder="ابحث في القائمة أو في يوتيوب" aria-label="بحث"><button class="b">🔎 يوتيوب</button></div><div class="chips"></div><div class="list"></div><div class="add"><input type="text" placeholder="الصق رابط يوتيوب للخلفية" aria-label="رابط"><button class="b on">إضافة</button></div></aside>
-<aside class="ui panel" id="p-au"><h3>الصوتيات</h3><div class="srch"><input type="text" placeholder="ابحث في القائمة أو في يوتيوب" aria-label="بحث"><button class="b">🔎 يوتيوب</button></div><div class="chips"></div><div class="list"></div><div class="add"><input type="text" placeholder="الصق رابط يوتيوب للصوت" aria-label="رابط"><button class="b on">إضافة</button></div></aside>
-<aside class="ui panel" id="p-tm"><h3>المؤقت</h3>
-  <div class="tm">
-    <div class="row" id="presets"></div>
-    <div class="row"><input type="number" id="mins" min="1" max="600" placeholder="دقائق" style="max-width:140px"><button class="b on" id="tgo">▶ ابدأ</button><button class="b" id="trs">↺ إعادة</button></div>
-    <label><input type="checkbox" id="tstop" checked> إيقاف الصوت عند انتهاء المؤقت (الخلفية تظل تعمل)</label>
+  <!-- Shield Layer: Strictly prevents clicking, pausing, or interacting with background video -->
+  <div id="interaction-shield" oncontextmenu="return false;"></div>
+
+  <!-- Off-screen Audio Players (Direct MP3 + YouTube Audio Fallback) -->
+  <div id="audio-yt-hidden-wrapper">
+    <div id="audio-yt-player"></div>
   </div>
-</aside>
+  <audio id="audio-html5-player" preload="none"></audio>
 
-<nav id="dock" class="ui hide">
-  <button class="b" data-p="bg"><i>🎞</i>الخلفيات</button>
-  <button class="b" data-p="au"><i>🎧</i>الصوتيات</button>
-  <button class="b" data-p="tm"><i>⏱</i>المؤقت</button>
-  <button class="b" id="bgs"><i>🔇</i>صوت الخلفية</button>
-  <button class="b" id="fs"><i>⛶</i>ملء الشاشة</button>
-</nav>
-<div id="toast" class="ui"></div>
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="ps4-pill hidden">
+    <span id="toast-text">مرحباً بك في أجواء</span>
+  </div>
 
-<script>
-'use strict';
-const $ = (s) => document.querySelector(s);
-const DEF = {
-  bg: [
-    {id:'W4AFR67SpM8',t:'البث المباشر — الخلفية الافتراضية'}, {id:'Jf42oFtPi_k',t:'خلفية ١'},
-    {id:'AKeUssuu3Is',t:'خلفية ٢'}, {id:'EtFiQh0p0RA',t:'خلفية ٣'},
-    {id:'LoatqsQPsu0',t:'خلفية ٤'}, {id:'jfKfPfyJRdk',t:'Lofi — راديو هادئ'},
-    {id:'4xDzrJKXOOY',t:'Synthwave — راديو'}
-  ],
-  au: [
-    {id:'zSH15dIl7D0',t:'سورة البقرة',k:'قرآن كريم'},
-    {id:'pLP-x3JD1tw',t:'سورة الكهف',k:'قرآن كريم'}
-  ]
-};
-let custom = {bg:[], au:[]};
-try {
-  const saved = JSON.parse(localStorage.getItem('majlis') || '{}');
-  custom.bg = Array.isArray(saved.bg) ? saved.bg : [];
-  custom.au = Array.isArray(saved.au) ? saved.au : [];
-} catch (_) {}
-const save = () => { try { localStorage.setItem('majlis', JSON.stringify(custom)); } catch (_) { toast('تعذر الحفظ على هذا المتصفح'); } };
-const lib = (k) => DEF[k].concat(custom[k].map(x => Object.assign({c:1}, x)));
-const parseId = (value) => {
-  const u = (value || '').trim();
-  const m = u.match(/(?:[?&]v=|youtu\.be\/|youtube\.com\/(?:live|embed|shorts)\/)([\w-]{11})/) || u.match(/^([\w-]{11})$/);
-  return m ? m[1] : null;
-};
-const DEFAULT_BG_URL = 'https://www.youtube.com/live/W4AFR67SpM8?si=8OhRwgWh0IGLv5g4';
-const DEFAULT_BG_ID = parseId(DEFAULT_BG_URL);
-let cur = {bg:DEFAULT_BG_ID, au:null}, bgMuted = true, vol = 80, loopOn = true, state = -1;
-const originParam = (() => {
-  try { return location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : ''; }
-  catch (_) { return ''; }
-})();
-const post = (frame, func, args=[]) => {
-  try { if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({event:'command',func,args}), '*'); }
-  catch (_) {}
-};
-const listen = (frame) => {
-  try {
-    frame.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}), '*');
-    ['onReady','onStateChange','onError'].forEach(name => post(frame,'addEventListener',[name]));
-    post(frame,'addEventListener',['onPlaybackQualityChange']);
-  } catch (_) {}
-};
-const toast = (message) => {
-  const el = $('#toast'); el.textContent = message; el.classList.add('on');
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('on'), 2400);
-};
-const bg = $('#bg');
-const aud = $('#aud');
-let bgReady = false, audReady = false, seeking = false;
-const af = () => aud.querySelector('iframe');
-const fmt = (seconds) => {
-  const n = Math.max(0, Math.floor(Number(seconds) || 0));
-  return Math.floor(n/60) + ':' + String(n%60).padStart(2,'0');
-};
-function setupBg() {
-  // ابدأ فور تحميل إطار الخلفية، بدون مؤقت أو انتظار إضافي.
-  listen(bg);
-  post(bg, bgMuted ? 'mute' : 'unMute');
-  if (!bgMuted) post(bg,'setVolume',[60]);
-  post(bg,'playVideo');
-}
-function setBg(id) {
-  if (!id) return;
-  cur.bg = id;
-  bgReady = false;
-  bg.onload = setupBg;
-  bg.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&loop=1&playlist=${encodeURIComponent(id)}&enablejsapi=1${originParam}`;
-  render('bg');
-}
-function toggleBgSound() {
-  bgMuted = !bgMuted;
-  post(bg, bgMuted ? 'mute' : 'unMute');
-  if (!bgMuted) post(bg,'setVolume',[60]);
-  $('#bgs').innerHTML = `<i>${bgMuted?'🔇':'🔊'}</i>صوت الخلفية`;
-  toast(bgMuted ? 'صوت الخلفية مغلق' : 'صوت الخلفية يعمل');
-}
-function updateAudioTitle(item) {
-  $('#plt').textContent = item.t;
-  $('#plk').textContent = item.k || 'صوتيات';
-  $('#pl').classList.add('on');
-  $('#pp').textContent = '⏸';
-}
-function playAudio(item) {
-  if (!item || !item.id) return;
-  cur.au = item.id; state = -1;
-  let frame = af();
-  if (frame && audReady) {
-    post(frame,'setVolume',[vol]);
-    post(frame,'loadVideoById',[item.id]);
-    post(frame,'playVideo');
-  } else {
-    audReady = false;
-    aud.innerHTML = '';
-    frame = document.createElement('iframe');
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.title = 'مشغل الصوت';
-    frame.onload = () => {
-      listen(frame);
-      if (af() !== frame) return;
-      post(frame,'setVolume',[vol]);
-      post(frame,'playVideo');
+  <!-- 2. TOP HEADER -->
+  <header id="top-bar">
+    <div class="ps4-pill brand-box">
+      <div class="brand-icon">
+        <!-- Flame SVG -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 23c-4.97 0-9-3.58-9-8 0-2.52 1.17-5.06 3.05-7.27.5-.59 1.45-.28 1.52.49.14 1.54.82 2.68 1.69 3.17C9.1 7.6 11.2 4.1 13.9 2.18c.61-.43 1.45.05 1.38.79-.26 2.75.88 4.86 2.38 6.42C19.68 11.48 21 13.21 21 15c0 4.42-4.03 8-9 8z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">أجواء <span style="color:#f59e0b; font-size:11px;">PS4 & Web</span></h1>
+        <p id="active-scene-label" class="brand-subtitle">المشهد: مدفأة دافئة وحطب مشتعل</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <!-- PS4 Lite Performance Mode Toggle -->
+      <button id="lite-mode-btn" class="ps4-pill action-btn" title="تخفيف جودة الخلفية لضمان صفر لاج على PS4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span id="lite-mode-text">وضع الأداء السريع</span>
+      </button>
+
+      <!-- Quick Background Sound Mute/Unmute -->
+      <button id="quick-bg-mute-btn" class="ps4-pill action-btn" title="تشغيل أو كتم صوت الحطب/الخلفية">
+        <span id="quick-bg-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </span>
+        <span>صوت الخلفية</span>
+      </button>
+
+      <!-- Change Background Menu -->
+      <button id="toggle-bg-drawer-btn" class="ps4-pill action-btn accent-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>تغيير الخلفية</span>
+      </button>
+
+      <!-- Zen Mode (Hide UI) -->
+      <button id="zen-mode-btn" class="ps4-pill action-btn" title="إخفاء القوائم (Zen Mode)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Restore UI Button (Zen Mode) -->
+  <button id="exit-zen-btn" class="ps4-pill hidden">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+    <span>إظهار التحكم</span>
+  </button>
+
+  <!-- 3. BACKGROUND SCENE DRAWER -->
+  <aside id="bg-drawer" class="ps4-panel hidden">
+    <div class="drawer-header">
+      <h2 class="drawer-title">إعدادات الخلفية المرئية</h2>
+      <button id="close-bg-drawer-btn" class="close-icon-btn" title="إغلاق">✕</button>
+    </div>
+
+    <!-- Background Volume Slider -->
+    <div class="bg-audio-box">
+      <div class="bg-audio-top">
+        <span>صوت الخلفية (فرقعة الحطب / المطر)</span>
+        <span id="bg-vol-percent" style="color:#f59e0b;">مكتوم</span>
+      </div>
+      <div class="slider-row">
+        <button id="bg-mute-toggle" class="ctrl-btn" title="كتم/تشغيل">🔊</button>
+        <input id="bg-volume-slider" type="range" min="0" max="100" value="0" style="flex:1;" />
+      </div>
+    </div>
+
+    <!-- Curated Scenes -->
+    <div id="bg-scenes-list" class="scene-list"></div>
+
+    <!-- Custom YouTube or MP4 Background -->
+    <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+      <span style="font-size:12px; font-weight:700; color:#cbd5e1;">إضافة خلفية (يوتيوب أو MP4 مباشر)</span>
+      <div class="input-group">
+        <input id="custom-bg-url" type="text" class="text-input" placeholder="ضع رابط يوتيوب أو MP4 هنا..." />
+        <button id="add-bg-url-btn" class="primary-small-btn">تشغيل</button>
+      </div>
+      <label for="local-bg-file" class="file-upload-label" tabindex="0">
+        <span>📁 اختيار فيديو من جهازك (MP4 / WebM)</span>
+      </label>
+      <input id="local-bg-file" type="file" accept="video/mp4,video/webm" class="hidden" />
+    </div>
+  </aside>
+
+  <!-- 4. INDEPENDENT AUDIO-ONLY PLAYER DOCK -->
+  <section id="audio-player-dock">
+    
+    <!-- Playlist & Add Audio Drawer -->
+    <div id="audio-playlist-drawer" class="ps4-panel hidden">
+      <div class="drawer-header">
+        <h3 class="drawer-title">قائمة القرآن الكريم والصوتيات</h3>
+        <button id="close-playlist-btn" class="close-icon-btn">✕</button>
+      </div>
+
+      <!-- Reciter Filters -->
+      <div class="filter-row">
+        <button data-filter="all" class="filter-btn active">الكل</button>
+        <button data-filter="islam" class="filter-btn">إسلام صبحي</button>
+        <button data-filter="abdulrahman" class="filter-btn">عبدالرحمن مسعد</button>
+      </div>
+
+      <!-- Tracks List -->
+      <div id="audio-tracks-list"></div>
+
+      <!-- Custom YouTube Audio or MP3 Input -->
+      <div style="border-top:1px solid rgba(255,255,255,0.12); padding-top:8px; display:flex; flex-direction:column; gap:6px;">
+        <div class="input-group">
+          <input id="custom-audio-url" type="text" class="text-input" placeholder="أضف رابط يوتيوب (صوت فقط) أو رابط MP3..." />
+          <button id="add-audio-url-btn" class="primary-small-btn">تشغيل</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Player Card -->
+    <div class="ps4-panel player-main-card">
+      <div class="player-top-row">
+        
+        <!-- Track Info -->
+        <div class="track-info-wrap">
+          <div class="status-dot-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="track-meta">
+            <div class="track-title-line">
+              <span id="audio-source-badge" class="source-tag">مباشر MP3 • فائق السرعة</span>
+              <h4 id="current-track-title">سورة البقرة كاملة - القارئ إسلام صبحي</h4>
+            </div>
+            <p id="current-track-subtitle">يعمل بسلاسة تامة على PS4 وجميع المتصفحات</p>
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="transport-controls">
+          <button id="prev-track-btn" class="ctrl-btn" title="السابق">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+            </svg>
+          </button>
+
+          <button id="rewind-10-btn" class="ctrl-btn skip-btn" title="تأخير 10 ثواني">-10s</button>
+
+          <button id="play-pause-btn" title="تشغيل / إيقاف">
+            <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="icon-pause" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+
+          <button id="forward-10-btn" class="ctrl-btn skip-btn" title="تقديم 10 ثواني (كروتة)">+10s</button>
+
+          <button id="next-track-btn" class="ctrl-btn" title="التالي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Volume & Playlist Toggle -->
+        <div class="player-right-tools">
+          <div class="vol-pill">
+            <button id="audio-mute-btn" style="background:none; padding:0; display:flex; align-items:center;" title="كتم الصوت">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+            <input id="audio-volume-slider" type="range" min="0" max="100" value="90" style="width:72px;" />
+          </div>
+
+          <button id="toggle-playlist-btn" class="ps4-pill action-btn accent-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>التلاوات</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seek Bar ("كروتة وتقديم وتأخير") -->
+      <div class="seek-row">
+        <span id="current-time-display" style="width:42px; text-align:right;">00:00</span>
+        <input id="audio-seek-slider" type="range" min="0" max="100" value="0" step="1" />
+        <span id="total-duration-display" style="width:42px; text-align:left;">00:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Load YouTube IFrame API asynchronously -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
+
+  <script>
+    /* ==========================================================================
+       PS4-SAFE VANILLA JAVASCRIPT (NO OPTIONAL CHAINING / NO HEAVY LIBRARIES)
+       ========================================================================== */
+    var appState = {
+      bgScenes: [
+        {
+          id: 'fireplace',
+          title: 'مدفأة دافئة وحطب مشتعل',
+          subtitle: 'أجواء شتوية دافئة وصوت فرقعة الحطب',
+          type: 'youtube',
+          source: 'L_LUpnjgPso'
+        },
+        {
+          id: 'rain',
+          title: 'ليلة ممطرة خلف النافذة',
+          subtitle: 'أجواء مطر هادئة ومريحة للعين',
+          type: 'youtube',
+          source: 'mPZkdNFkNps'
+        },
+        {
+          id: 'space',
+          title: 'الأرض من الفضاء والنجوم',
+          subtitle: 'مشهد كوني هادئ للتأمل',
+          type: 'youtube',
+          source: '86YLFOog4GM'
+        },
+        {
+          id: 'warm-static',
+          title: 'خلفية دافئة بدون فيديو (صفر استهلاك)',
+          subtitle: 'مثالية لتوفير الذاكرة لأقصى درجة على PS4',
+          type: 'static',
+          source: ''
+        }
+      ],
+      currentBgIndex: 0,
+      bgVolume: 0,
+      bgMuted: true,
+      liteMode: false,
+
+      /* Direct High-Reliability MP3 Quran Recitations (100% PS4 & Cross-Browser Compatible)
+         + Support for any custom YouTube URL or MP3 URL */
+      audioTracks: [
+        {
+          id: 'islam-baqarah',
+          title: 'سورة البقرة كاملة - القارئ إسلام صبحي',
+          subtitle: 'تلاوة خاشعة ومريحة للقلب • صوت نقي مباشر',
+          reciter: 'islam',
+          type: 'audio',
+          source: 'https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/002.mp3'
+        },
+        {
+          id: 'islam-kahf',
+          title: 'سورة الكهف كاملة - القارئ إسلام صبحي',
+          subtitle: 'تلاوة هادئة ومميزة • صوت نقي مباشر',
+          reciter: 'islam',
+          type: 'audio',
+          source: 'https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/018.mp3'
+        },
+        {
+          id: 'abdulrahman-baqarah',
+          title: 'سورة البقرة - القارئ عبدالرحمن مسعد',
+          subtitle: 'تلاوة سكينة وهدوء • صوت نقي مباشر',
+          reciter: 'abdulrahman',
+          type: 'audio',
+          source: 'https://server16.mp3quran.net/a_mosad/Rewayat-Hafs-A-n-Assem/002.mp3'
+        },
+        {
+          id: 'abdulrahman-kahf',
+          title: 'سورة الكهف - القارئ عبدالرحمن مسعد',
+          subtitle: 'تلاوة خاشعة بصوت عذب • صوت نقي مباشر',
+          reciter: 'abdulrahman',
+          type: 'audio',
+          source: 'https://server16.mp3quran.net/a_mosad/Rewayat-Hafs-A-n-Assem/018.mp3'
+        },
+        {
+          id: 'islam-mulk',
+          title: 'سورة الملك - القارئ إسلام صبحي',
+          subtitle: 'تلاوة قصيرة هادئة • صوت نقي مباشر',
+          reciter: 'islam',
+          type: 'audio',
+          source: 'https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/067.mp3'
+        },
+        {
+          id: 'abdulrahman-muzammil',
+          title: 'سورة المزمل - القارئ عبدالرحمن مسعد',
+          subtitle: 'تلاوة مريحة للأعصاب • صوت نقي مباشر',
+          reciter: 'abdulrahman',
+          type: 'audio',
+          source: 'https://server16.mp3quran.net/a_mosad/Rewayat-Hafs-A-n-Assem/073.mp3'
+        }
+      ],
+      currentTrackIndex: 0,
+      activeFilter: 'all',
+      isAudioPlaying: false,
+      audioVolume: 90,
+      audioMuted: false,
+      isSeeking: false,
+      zenMode: false,
+
+      bgYtPlayer: null,
+      audioYtPlayer: null
     };
-    frame.src = `https://www.youtube.com/embed/${encodeURIComponent(item.id)}?autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&enablejsapi=1${originParam}`;
-    aud.appendChild(frame);
-  }
-  updateAudioTitle(item); render('au');
-}
-function stopAudio() {
-  if (af()) post(af(),'stopVideo');
-  state = 2; cur.au = null; audReady = false;
-  $('#pl').classList.remove('on'); $('#pp').textContent = '▶';
-  $('#cur').textContent = '0:00'; $('#dur').textContent = '0:00'; $('#seek').value = 0;
-  render('au');
-}
-function handlePlayerMessage(event) {
-  const isBg = event.source === bg.contentWindow;
-  const audioFrame = af();
-  if (!isBg && (!audioFrame || event.source !== audioFrame.contentWindow)) return;
-  let data;
-  try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; }
-  catch (_) { return; }
-  if (!data || typeof data !== 'object') return;
-  if (isBg) {
-    if (data.event === 'onReady') {
-      bgReady = true;
-      post(bg, bgMuted ? 'mute' : 'unMute');
-      if (!bgMuted) post(bg,'setVolume',[60]);
-      post(bg,'playVideo');
-    }
-    if (data.event === 'initialDelivery' || data.event === 'infoDelivery') bgReady = true;
-    if (data.event === 'onError') toast('تعذر تشغيل الخلفية؛ جرّب رابط فيديو آخر');
-    if (data.event === 'onStateChange' && data.info === 0) {
-      post(bg,'seekTo',[0,true]); post(bg,'playVideo');
-    }
-    return;
-  }
-  if (data.event === 'onReady' || data.event === 'initialDelivery' || data.event === 'infoDelivery') audReady = true;
-  if (data.event === 'onError') {
-    toast('الفيديو لا يسمح بالتشغيل داخل المواقع أو غير متاح');
-    $('#pp').textContent = '▶'; state = -1; return;
-  }
-  if (data.event === 'onStateChange') state = data.info;
-  if (data.event === 'infoDelivery' && data.info) {
-    const info = data.info;
-    if (typeof info.playerState === 'number') state = info.playerState;
-    if (Number(info.duration) > 0) { $('#dur').textContent = fmt(info.duration); $('#seek').max = Math.floor(info.duration); }
-    if (typeof info.currentTime === 'number' && !seeking) {
-      $('#cur').textContent = fmt(info.currentTime); $('#seek').value = Math.floor(info.currentTime);
-    }
-  }
-  $('#pp').textContent = state === 1 ? '⏸' : '▶';
-  if (state === 0 && loopOn && af()) {
-    post(af(),'seekTo',[0,true]); setTimeout(() => post(af(),'playVideo'),150);
-  }
-}
-addEventListener('message', handlePlayerMessage);
-$('#seek').addEventListener('input', e => { seeking = true; $('#cur').textContent = fmt(e.target.value); });
-$('#seek').addEventListener('change', e => { if (af()) post(af(),'seekTo',[Number(e.target.value),true]); seeking = false; });
-$('#pp').onclick = () => {
-  if (!af()) return;
-  if (state === 1) { post(af(),'pauseVideo'); state = 2; $('#pp').textContent = '▶'; }
-  else { post(af(),'playVideo'); state = 1; $('#pp').textContent = '⏸'; }
-};
-$('#vol').oninput = e => { vol = Number(e.target.value); if (af()) post(af(),'setVolume',[vol]); };
-$('#loop').onclick = () => { loopOn = !loopOn; $('#loop').classList.toggle('on',loopOn); toast(loopOn?'التكرار مفعّل':'التكرار متوقف'); };
-$('#loop').classList.add('on');
-$('#stop').onclick = stopAudio;
 
-/* القوائم والإضافة */
-function render(k) {
-  const box = $('#p-'+k+' .list'); box.innerHTML = '';
-  const q = ($('#p-'+k+' .srch input').value || '').trim().toLocaleLowerCase();
-  let count = 0;
-  lib(k).forEach((item,index) => {
-    if (q && !(item.t+' '+(item.k||'')).toLocaleLowerCase().includes(q)) return;
-    count++;
-    const button = document.createElement('button');
-    button.className = 'it' + (cur[k] === item.id ? ' on' : '');
-    const label = document.createElement('span'); label.textContent = item.t;
-    if (k === 'au') { const small = document.createElement('small'); small.textContent = item.k || 'صوتيات'; label.appendChild(small); }
-    button.appendChild(label);
-    if (item.c) {
-      const remove = document.createElement('span'); remove.className = 'x'; remove.textContent = '✕'; remove.title = 'حذف';
-      remove.onclick = ev => { ev.stopPropagation(); const customIndex = index - DEF[k].length; if (customIndex >= 0) custom[k].splice(customIndex,1); save(); render(k); };
-      button.appendChild(remove);
+    /* Auto-detect PS4 Browser and enable Lite Mode automatically for 60fps smoothness */
+    var ua = navigator.userAgent || '';
+    if (ua.indexOf('PlayStation 4') !== -1 || ua.indexOf('PLAYSTATION 4') !== -1) {
+      appState.liteMode = true;
     }
-    button.onclick = () => k === 'bg' ? setBg(item.id) : playAudio(item);
-    box.appendChild(button);
-  });
-  if (!count) { const empty = document.createElement('div'); empty.className='empty'; empty.textContent='لا توجد نتائج — ابحث في يوتيوب ثم الصق الرابط بالأسفل'; box.appendChild(empty); }
-}
-['bg','au'].forEach(k => {
-  const panel = $('#p-'+k);
-  panel.querySelector('.add button').onclick = () => {
-    const input = panel.querySelector('.add input'); const id = parseId(input.value);
-    if (!id) { toast('الرابط غير صحيح؛ الصق رابط فيديو YouTube كاملًا'); return; }
-    const item = k === 'bg'
-      ? {id,t:'خلفية مضافة '+(custom.bg.length+1)}
-      : {id,t:'صوت مضاف '+(custom.au.length+1),k:'صوتيات'};
-    custom[k].push(item); save(); input.value = '';
-    if (k === 'bg') setBg(id); else playAudio(item);
-  };
-});
-const SUG = {
-  bg:['طبيعة 4K استرخاء','مطر هادئ','مدفأة نار','شلالات','أمواج البحر','مدينة ليلاً'],
-  au:['سورة يس العفاسي','سورة الملك','سورة الرحمن','ماهر المعيقلي','السديس','أذكار الصباح','موسيقى هادئة']
-};
-const yt = query => {
-  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
-  const win = window.open(url,'_blank');
-  if (!win) location.href = url;
-  toast('افتح الفيديو وانسخ رابطه ثم الصقه في خانة الإضافة');
-};
-['bg','au'].forEach(k => {
-  const panel=$('#p-'+k), input=panel.querySelector('.srch input');
-  input.oninput=()=>render(k);
-  panel.querySelector('.srch button').onclick=()=>{ const q=input.value.trim(); q ? yt(q) : toast('اكتب كلمة البحث أولاً'); };
-  const chips=panel.querySelector('.chips');
-  SUG[k].forEach(term=>{const b=document.createElement('button');b.className='b';b.textContent=term;b.onclick=()=>yt(term);chips.appendChild(b);});
-});
 
-/* اللوحات */
-function openP(k) {
-  const panel=$('#p-'+k), was=panel.classList.contains('on');
-  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
-  if (!was) panel.classList.add('on');
-  wake();
-}
-document.querySelectorAll('[data-p]').forEach(button=>button.onclick=()=>openP(button.dataset.p));
-$('#bgs').onclick=toggleBgSound;
-$('#fs').onclick=async()=>{
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-    else toast('ملء الشاشة غير مدعوم في هذا المتصفح');
-  } catch (_) { toast('ملء الشاشة غير مدعوم هنا'); }
-};
+    /* DOM References */
+    var el = {
+      bgYtContainer: document.getElementById('bg-yt-container'),
+      bgHtml5Video: document.getElementById('bg-html5-video'),
+      activeSceneLabel: document.getElementById('active-scene-label'),
+      bgScenesList: document.getElementById('bg-scenes-list'),
+      bgDrawer: document.getElementById('bg-drawer'),
+      toggleBgDrawerBtn: document.getElementById('toggle-bg-drawer-btn'),
+      closeBgDrawerBtn: document.getElementById('close-bg-drawer-btn'),
+      bgVolumeSlider: document.getElementById('bg-volume-slider'),
+      bgVolPercent: document.getElementById('bg-vol-percent'),
+      bgMuteToggle: document.getElementById('bg-mute-toggle'),
+      quickBgMuteBtn: document.getElementById('quick-bg-mute-btn'),
+      quickBgIconWrap: document.getElementById('quick-bg-icon-wrap'),
+      customBgUrl: document.getElementById('custom-bg-url'),
+      addBgUrlBtn: document.getElementById('add-bg-url-btn'),
+      localBgFile: document.getElementById('local-bg-file'),
+      liteModeBtn: document.getElementById('lite-mode-btn'),
+      liteModeText: document.getElementById('lite-mode-text'),
 
-/* المؤقت */
-let remain=0,end=0,tint=null;
-const presets=$('#presets');
-[15,30,60,120].forEach(minutes=>{const b=document.createElement('button');b.className='b';b.textContent=minutes+' د';b.onclick=()=>{$('#mins').value=minutes;};presets.appendChild(b);});
-const tfmt=seconds=>{const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');};
-function tshow(){ $('#badge').textContent=tfmt(remain); }
-function tstart(){
-  if (tint) { clearInterval(tint); tint=null; $('#tgo').textContent='▶ استكمال'; return; }
-  if (remain<=0) { const minutes=Number($('#mins').value); if (!Number.isFinite(minutes)||minutes<1||minutes>600) {toast('اكتب مدة من دقيقة إلى 600 دقيقة');return;} remain=Math.round(minutes*60); }
-  end=Date.now()+remain*1000; $('#badge').classList.add('on'); $('#tgo').textContent='⏸ إيقاف مؤقت'; tshow();
-  tint=setInterval(()=>{remain=Math.max(0,Math.ceil((end-Date.now())/1000));tshow();if(remain<=0){clearInterval(tint);tint=null;tdone();}},250);
-}
-function treset(){clearInterval(tint);tint=null;remain=0;$('#badge').classList.remove('on');$('#tgo').textContent='▶ ابدأ';}
-function tdone(){
-  $('#tgo').textContent='▶ ابدأ'; chime();
-  if ($('#tstop').checked && af()) {post(af(),'pauseVideo');state=2;$('#pp').textContent='▶';}
-  toast('انتهى الوقت ⏱'); setTimeout(()=>$('#badge').classList.remove('on'),4000);
-}
-function chime(){
-  try {
-    const AudioCtx=window.AudioContext||window.webkitAudioContext; if(!AudioCtx)return;
-    const context=new AudioCtx();
-    [880,1175,1480].forEach((frequency,index)=>{
-      const oscillator=context.createOscillator(),gain=context.createGain();
-      oscillator.frequency.value=frequency;oscillator.connect(gain);gain.connect(context.destination);
-      const time=context.currentTime+index*.35;
-      gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.22,time+.05);gain.gain.exponentialRampToValueAtTime(.0001,time+.6);
-      oscillator.start(time);oscillator.stop(time+.7);
+      audioHtml5: document.getElementById('audio-html5-player'),
+      playPauseBtn: document.getElementById('play-pause-btn'),
+      iconPlay: document.getElementById('icon-play'),
+      iconPause: document.getElementById('icon-pause'),
+      prevTrackBtn: document.getElementById('prev-track-btn'),
+      nextTrackBtn: document.getElementById('next-track-btn'),
+      rewind10Btn: document.getElementById('rewind-10-btn'),
+      forward10Btn: document.getElementById('forward-10-btn'),
+      seekSlider: document.getElementById('audio-seek-slider'),
+      currentTimeDisplay: document.getElementById('current-time-display'),
+      totalDurationDisplay: document.getElementById('total-duration-display'),
+      audioVolumeSlider: document.getElementById('audio-volume-slider'),
+      audioMuteBtn: document.getElementById('audio-mute-btn'),
+      currentTrackTitle: document.getElementById('current-track-title'),
+      currentTrackSubtitle: document.getElementById('current-track-subtitle'),
+      audioSourceBadge: document.getElementById('audio-source-badge'),
+
+      togglePlaylistBtn: document.getElementById('toggle-playlist-btn'),
+      closePlaylistBtn: document.getElementById('close-playlist-btn'),
+      audioPlaylistDrawer: document.getElementById('audio-playlist-drawer'),
+      audioTracksList: document.getElementById('audio-tracks-list'),
+      customAudioUrl: document.getElementById('custom-audio-url'),
+      addAudioUrlBtn: document.getElementById('add-audio-url-btn'),
+
+      zenModeBtn: document.getElementById('zen-mode-btn'),
+      exitZenBtn: document.getElementById('exit-zen-btn'),
+      topBar: document.getElementById('top-bar'),
+      audioPlayerDock: document.getElementById('audio-player-dock'),
+      toastBanner: document.getElementById('toast-banner'),
+      toastText: document.getElementById('toast-text')
+    };
+
+    /* ==========================================================================
+       UTILITY FUNCTIONS
+       ========================================================================== */
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      var trimmed = url.replace(/^\s+|\s+$/g, '');
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      var regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+      var match = trimmed.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec) || !isFinite(sec)) return '00:00';
+      var totalSec = Math.floor(sec);
+      var hrs = Math.floor(totalSec / 3600);
+      var mins = Math.floor((totalSec % 3600) / 60);
+      var secs = totalSec % 60;
+      var mStr = (mins < 10 ? '0' : '') + mins;
+      var sStr = (secs < 10 ? '0' : '') + secs;
+      if (hrs > 0) {
+        return hrs + ':' + mStr + ':' + sStr;
+      }
+      return mStr + ':' + sStr;
+    }
+
+    var toastTimer = null;
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toastBanner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.toastBanner.classList.add('hidden');
+      }, 3000);
+    }
+
+    /* ==========================================================================
+       YOUTUBE API INITIALIZATION (WITH PS4 QUALITY OPTIMIZATION)
+       ========================================================================== */
+    window.onYouTubeIframeAPIReady = function () {
+      var initialBg = appState.bgScenes[appState.currentBgIndex];
+      var quality = appState.liteMode ? 'medium' : 'hd720';
+
+      appState.bgYtPlayer = new YT.Player('bg-yt-player', {
+        videoId: initialBg.source,
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          loop: 1,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          playlist: initialBg.source
+        },
+        events: {
+          onReady: function (event) {
+            event.target.mute();
+            if (typeof event.target.setPlaybackQuality === 'function') {
+              event.target.setPlaybackQuality(quality);
+            }
+            event.target.playVideo();
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              event.target.playVideo();
+            }
+          },
+          onError: function () {
+            showToast('تعذر تحميل الفيديو من يوتيوب، تم تفعيل الخلفية الدافئة الخفيفة');
+            switchBackgroundScene(3);
+          }
+        }
+      });
+
+      /* Off-screen YouTube Audio Player (used when user pastes custom YouTube links) */
+      appState.audioYtPlayer = new YT.Player('audio-yt-player', {
+        videoId: '',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: function (event) {
+            event.target.setVolume(appState.audioVolume);
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              appState.isAudioPlaying = true;
+              updatePlayPauseIcons();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              appState.isAudioPlaying = false;
+              updatePlayPauseIcons();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              playNextTrack();
+            }
+          },
+          onError: function () {
+            showToast('هذا الرابط مقيد من يوتيوب، اختر تلاوة من القائمة أو رابط MP3');
+            appState.isAudioPlaying = false;
+            updatePlayPauseIcons();
+          }
+        }
+      });
+    };
+
+    /* ==========================================================================
+       BACKGROUND VIDEO ENGINE
+       ========================================================================== */
+    function renderBgScenes() {
+      el.bgScenesList.innerHTML = '';
+      for (var i = 0; i < appState.bgScenes.length; i++) {
+        (function (index) {
+          var scene = appState.bgScenes[index];
+          var isActive = index === appState.currentBgIndex;
+          var btn = document.createElement('button');
+          btn.className = 'scene-item' + (isActive ? ' active' : '');
+          btn.innerHTML =
+            '<div>' +
+              '<div class="scene-item-title">' + scene.title + '</div>' +
+              '<div class="scene-item-sub">' + scene.subtitle + '</div>' +
+            '</div>' +
+            (isActive ? '<span class="badge-active">نشط</span>' : '');
+          btn.onclick = function () {
+            switchBackgroundScene(index);
+          };
+          el.bgScenesList.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function switchBackgroundScene(index) {
+      appState.currentBgIndex = index;
+      var scene = appState.bgScenes[index];
+      el.activeSceneLabel.textContent = 'المشهد: ' + scene.title;
+      renderBgScenes();
+
+      if (scene.type === 'static') {
+        if (appState.bgYtPlayer && typeof appState.bgYtPlayer.pauseVideo === 'function') {
+          appState.bgYtPlayer.pauseVideo();
+        }
+        el.bgHtml5Video.pause();
+        el.bgHtml5Video.classList.add('hidden');
+        el.bgYtContainer.classList.add('hidden');
+      } else if (scene.type === 'youtube') {
+        el.bgHtml5Video.pause();
+        el.bgHtml5Video.classList.add('hidden');
+        el.bgYtContainer.classList.remove('hidden');
+
+        if (appState.bgYtPlayer && typeof appState.bgYtPlayer.loadVideoById === 'function') {
+          appState.bgYtPlayer.loadVideoById({
+            videoId: scene.source,
+            suggestedQuality: appState.liteMode ? 'medium' : 'hd720'
+          });
+          applyBgAudioSettings();
+        }
+      } else {
+        if (appState.bgYtPlayer && typeof appState.bgYtPlayer.pauseVideo === 'function') {
+          appState.bgYtPlayer.pauseVideo();
+        }
+        el.bgYtContainer.classList.add('hidden');
+        el.bgHtml5Video.classList.remove('hidden');
+        el.bgHtml5Video.src = scene.source;
+        el.bgHtml5Video.play();
+        applyBgAudioSettings();
+      }
+      showToast('تم تفعيل: ' + scene.title);
+    }
+
+    function applyBgAudioSettings() {
+      var scene = appState.bgScenes[appState.currentBgIndex];
+      var isMuted = appState.bgMuted || appState.bgVolume === 0;
+      el.bgVolPercent.textContent = isMuted ? 'مكتوم' : appState.bgVolume + '%';
+
+      el.quickBgIconWrap.innerHTML = isMuted
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+
+      if (scene.type === 'youtube' && appState.bgYtPlayer && typeof appState.bgYtPlayer.setVolume === 'function') {
+        if (isMuted) {
+          appState.bgYtPlayer.mute();
+        } else {
+          appState.bgYtPlayer.unMute();
+          appState.bgYtPlayer.setVolume(appState.bgVolume);
+        }
+      } else if (scene.type === 'video') {
+        el.bgHtml5Video.muted = isMuted;
+        el.bgHtml5Video.volume = appState.bgVolume / 100;
+      }
+    }
+
+    /* ==========================================================================
+       INDEPENDENT AUDIO-ONLY PLAYER ENGINE
+       ========================================================================== */
+    function renderTracksList() {
+      el.audioTracksList.innerHTML = '';
+      for (var i = 0; i < appState.audioTracks.length; i++) {
+        (function (index) {
+          var track = appState.audioTracks[index];
+          if (appState.activeFilter !== 'all' && track.reciter !== appState.activeFilter) {
+            return;
+          }
+          var isActive = index === appState.currentTrackIndex;
+          var row = document.createElement('button');
+          row.className = 'track-row' + (isActive ? ' active' : '');
+          var badge = track.reciter === 'islam'
+            ? 'إسلام صبحي'
+            : track.reciter === 'abdulrahman'
+            ? 'عبدالرحمن مسعد'
+            : track.type === 'youtube'
+            ? 'يوتيوب صوت'
+            : 'MP3 مباشر';
+
+          row.innerHTML =
+            '<span class="track-row-title">' + (isActive && appState.isAudioPlaying ? '▶ ' : '') + track.title + '</span>' +
+            '<span class="track-badge">' + badge + '</span>';
+
+          row.onclick = function () {
+            loadAndPlayTrack(index);
+          };
+          el.audioTracksList.appendChild(row);
+        })(i);
+      }
+    }
+
+    function loadAndPlayTrack(index) {
+      appState.currentTrackIndex = index;
+      var track = appState.audioTracks[index];
+
+      el.currentTrackTitle.textContent = track.title;
+      el.currentTrackSubtitle.textContent = track.subtitle || 'مشغل الصوت المستقل';
+      el.audioSourceBadge.textContent = track.type === 'youtube' ? 'يوتيوب صوت فقط' : 'مباشر MP3 • فائق السرعة';
+      el.seekSlider.value = 0;
+      el.currentTimeDisplay.textContent = '00:00';
+      el.totalDurationDisplay.textContent = '00:00';
+
+      if (track.type === 'youtube') {
+        el.audioHtml5.pause();
+        el.audioHtml5.removeAttribute('src');
+        if (appState.audioYtPlayer && typeof appState.audioYtPlayer.loadVideoById === 'function') {
+          appState.audioYtPlayer.loadVideoById(track.source);
+          appState.audioYtPlayer.setVolume(appState.audioMuted ? 0 : appState.audioVolume);
+          appState.isAudioPlaying = true;
+        }
+      } else {
+        if (appState.audioYtPlayer && typeof appState.audioYtPlayer.pauseVideo === 'function') {
+          appState.audioYtPlayer.pauseVideo();
+        }
+        el.audioHtml5.src = track.source;
+        el.audioHtml5.volume = appState.audioMuted ? 0 : appState.audioVolume / 100;
+        var playPromise = el.audioHtml5.play();
+        if (playPromise !== undefined) {
+          playPromise.then(function () {
+            appState.isAudioPlaying = true;
+            updatePlayPauseIcons();
+            renderTracksList();
+          }).catch(function () {
+            appState.isAudioPlaying = false;
+            updatePlayPauseIcons();
+            showToast('اضغط زر التشغيل لبدء التلاوة');
+          });
+        }
+      }
+
+      updatePlayPauseIcons();
+      renderTracksList();
+    }
+
+    function toggleAudioPlayPause() {
+      var track = appState.audioTracks[appState.currentTrackIndex];
+      if (track.type === 'youtube') {
+        if (!appState.audioYtPlayer || typeof appState.audioYtPlayer.getPlayerState !== 'function') return;
+        var st = appState.audioYtPlayer.getPlayerState();
+        if (st === YT.PlayerState.PLAYING) {
+          appState.audioYtPlayer.pauseVideo();
+          appState.isAudioPlaying = false;
+        } else {
+          appState.audioYtPlayer.playVideo();
+          appState.isAudioPlaying = true;
+        }
+      } else {
+        if (!el.audioHtml5.src) {
+          loadAndPlayTrack(appState.currentTrackIndex);
+          return;
+        }
+        if (el.audioHtml5.paused) {
+          el.audioHtml5.play();
+          appState.isAudioPlaying = true;
+        } else {
+          el.audioHtml5.pause();
+          appState.isAudioPlaying = false;
+        }
+      }
+      updatePlayPauseIcons();
+      renderTracksList();
+    }
+
+    function updatePlayPauseIcons() {
+      if (appState.isAudioPlaying) {
+        el.iconPlay.classList.add('hidden');
+        el.iconPause.classList.remove('hidden');
+      } else {
+        el.iconPause.classList.add('hidden');
+        el.iconPlay.classList.remove('hidden');
+      }
+    }
+
+    function seekAudioTo(sec) {
+      var track = appState.audioTracks[appState.currentTrackIndex];
+      if (track.type === 'youtube') {
+        if (appState.audioYtPlayer && typeof appState.audioYtPlayer.seekTo === 'function') {
+          appState.audioYtPlayer.seekTo(sec, true);
+        }
+      } else {
+        if (!isNaN(el.audioHtml5.duration) && isFinite(el.audioHtml5.duration)) {
+          el.audioHtml5.currentTime = Math.max(0, Math.min(sec, el.audioHtml5.duration));
+        }
+      }
+    }
+
+    function skipAudioBy(delta) {
+      var track = appState.audioTracks[appState.currentTrackIndex];
+      if (track.type === 'youtube' && appState.audioYtPlayer && typeof appState.audioYtPlayer.getCurrentTime === 'function') {
+        seekAudioTo(Math.max(0, appState.audioYtPlayer.getCurrentTime() + delta));
+      } else if (track.type !== 'youtube') {
+        seekAudioTo((el.audioHtml5.currentTime || 0) + delta);
+      }
+    }
+
+    function playNextTrack() {
+      var nextIdx = (appState.currentTrackIndex + 1) % appState.audioTracks.length;
+      loadAndPlayTrack(nextIdx);
+    }
+
+    function playPrevTrack() {
+      var prevIdx = (appState.currentTrackIndex - 1 + appState.audioTracks.length) % appState.audioTracks.length;
+      loadAndPlayTrack(prevIdx);
+    }
+
+    /* Update Seek Bar every 800ms (Lightweight interval for PS4) */
+    setInterval(function () {
+      if (appState.isSeeking) return;
+      var track = appState.audioTracks[appState.currentTrackIndex];
+      var cur = 0;
+      var dur = 0;
+
+      if (track.type === 'youtube' && appState.audioYtPlayer && typeof appState.audioYtPlayer.getCurrentTime === 'function') {
+        cur = appState.audioYtPlayer.getCurrentTime() || 0;
+        dur = appState.audioYtPlayer.getDuration() || 0;
+      } else if (track.type !== 'youtube') {
+        cur = el.audioHtml5.currentTime || 0;
+        dur = el.audioHtml5.duration || 0;
+      }
+
+      if (dur > 0 && isFinite(dur)) {
+        el.seekSlider.max = Math.floor(dur);
+        el.seekSlider.value = Math.floor(cur);
+        el.currentTimeDisplay.textContent = formatTime(cur);
+        el.totalDurationDisplay.textContent = formatTime(dur);
+      }
+    }, 800);
+
+    /* ==========================================================================
+       EVENT BINDINGS & PS4 CONTROLLER SUPPORT
+       ========================================================================== */
+    function updateLiteModeUI() {
+      if (appState.liteMode) {
+        el.liteModeBtn.classList.add('lite-active');
+        el.liteModeText.textContent = 'وضع PS4 السريع: مفعّل';
+      } else {
+        el.liteModeBtn.classList.remove('lite-active');
+        el.liteModeText.textContent = 'وضع الأداء السريع';
+      }
+    }
+
+    el.liteModeBtn.onclick = function () {
+      appState.liteMode = !appState.liteMode;
+      updateLiteModeUI();
+      if (appState.bgYtPlayer && typeof appState.bgYtPlayer.setPlaybackQuality === 'function') {
+        appState.bgYtPlayer.setPlaybackQuality(appState.liteMode ? 'medium' : 'hd720');
+      }
+      showToast(appState.liteMode ? 'تم تفعيل وضع الأداء السريع (بدون لاج على PS4)' : 'تم تفعيل الجودة العالية');
+    };
+
+    el.toggleBgDrawerBtn.onclick = function () {
+      el.bgDrawer.classList.toggle('hidden');
+    };
+    el.closeBgDrawerBtn.onclick = function () {
+      el.bgDrawer.classList.add('hidden');
+    };
+
+    el.bgVolumeSlider.oninput = function (e) {
+      appState.bgVolume = parseInt(e.target.value, 10);
+      appState.bgMuted = appState.bgVolume === 0;
+      applyBgAudioSettings();
+    };
+
+    function toggleBgMute() {
+      appState.bgMuted = !appState.bgMuted;
+      if (!appState.bgMuted && appState.bgVolume === 0) {
+        appState.bgVolume = 45;
+        el.bgVolumeSlider.value = 45;
+      }
+      applyBgAudioSettings();
+    }
+    el.bgMuteToggle.onclick = toggleBgMute;
+    el.quickBgMuteBtn.onclick = toggleBgMute;
+
+    el.addBgUrlBtn.onclick = function () {
+      var val = el.customBgUrl.value.replace(/^\s+|\s+$/g, '');
+      if (!val) {
+        showToast('أدخل رابط يوتيوب أو رابط MP4 أولاً');
+        return;
+      }
+      var ytId = extractYouTubeId(val);
+      if (ytId) {
+        appState.bgScenes.unshift({
+          id: 'custom-yt-' + Date.now(),
+          title: 'خلفية يوتيوب مخصصة (' + ytId + ')',
+          subtitle: 'تمت إضافتها يدوياً',
+          type: 'youtube',
+          source: ytId
+        });
+      } else {
+        appState.bgScenes.unshift({
+          id: 'custom-mp4-' + Date.now(),
+          title: 'فيديو خلفية مباشر',
+          subtitle: 'رابط فيديو مباشر',
+          type: 'video',
+          source: val
+        });
+      }
+      el.customBgUrl.value = '';
+      switchBackgroundScene(0);
+    };
+
+    el.localBgFile.onchange = function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var url = URL.createObjectURL(file);
+      appState.bgScenes.unshift({
+        id: 'local-' + Date.now(),
+        title: file.name,
+        subtitle: 'ملف فيديو محلي',
+        type: 'video',
+        source: url
+      });
+      switchBackgroundScene(0);
+    };
+
+    /* Audio Player Controls */
+    el.playPauseBtn.onclick = toggleAudioPlayPause;
+    el.nextTrackBtn.onclick = playNextTrack;
+    el.prevTrackBtn.onclick = playPrevTrack;
+    el.rewind10Btn.onclick = function () { skipAudioBy(-10); };
+    el.forward10Btn.onclick = function () { skipAudioBy(10); };
+
+    el.seekSlider.onmousedown = function () { appState.isSeeking = true; };
+    el.seekSlider.ontouchstart = function () { appState.isSeeking = true; };
+    el.seekSlider.oninput = function (e) {
+      el.currentTimeDisplay.textContent = formatTime(parseFloat(e.target.value));
+    };
+    el.seekSlider.onchange = function (e) {
+      seekAudioTo(parseFloat(e.target.value));
+      appState.isSeeking = false;
+    };
+
+    el.audioVolumeSlider.oninput = function (e) {
+      appState.audioVolume = parseInt(e.target.value, 10);
+      appState.audioMuted = appState.audioVolume === 0;
+      el.audioHtml5.muted = appState.audioMuted;
+      el.audioHtml5.volume = appState.audioVolume / 100;
+      if (appState.audioYtPlayer && typeof appState.audioYtPlayer.setVolume === 'function') {
+        appState.audioYtPlayer.setVolume(appState.audioVolume);
+      }
+    };
+
+    el.audioMuteBtn.onclick = function () {
+      appState.audioMuted = !appState.audioMuted;
+      el.audioHtml5.muted = appState.audioMuted;
+      if (appState.audioYtPlayer && typeof appState.audioYtPlayer.mute === 'function') {
+        if (appState.audioMuted) appState.audioYtPlayer.mute();
+        else appState.audioYtPlayer.unMute();
+      }
+      showToast(appState.audioMuted ? 'تم كتم صوت التلاوة' : 'تم تشغيل صوت التلاوة');
+    };
+
+    el.togglePlaylistBtn.onclick = function () {
+      el.audioPlaylistDrawer.classList.toggle('hidden');
+    };
+    el.closePlaylistBtn.onclick = function () {
+      el.audioPlaylistDrawer.classList.add('hidden');
+    };
+
+    /* Filter Buttons */
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    for (var f = 0; f < filterBtns.length; f++) {
+      filterBtns[f].onclick = function () {
+        for (var j = 0; j < filterBtns.length; j++) {
+          filterBtns[j].classList.remove('active');
+        }
+        this.classList.add('active');
+        appState.activeFilter = this.getAttribute('data-filter');
+        renderTracksList();
+      };
+    }
+
+    el.addAudioUrlBtn.onclick = function () {
+      var val = el.customAudioUrl.value.replace(/^\s+|\s+$/g, '');
+      if (!val) {
+        showToast('أدخل رابط يوتيوب أو رابط MP3 أولاً');
+        return;
+      }
+      var ytId = extractYouTubeId(val);
+      if (ytId) {
+        appState.audioTracks.unshift({
+          id: 'yt-aud-' + Date.now(),
+          title: 'مقطع صوتي من يوتيوب (' + ytId + ')',
+          subtitle: 'تشغيل الصوت فقط مع بقاء الخلفية',
+          reciter: 'custom',
+          type: 'youtube',
+          source: ytId
+        });
+      } else {
+        appState.audioTracks.unshift({
+          id: 'mp3-aud-' + Date.now(),
+          title: 'رابط صوتي مباشر (MP3)',
+          subtitle: 'بث صوتي مباشر',
+          reciter: 'custom',
+          type: 'audio',
+          source: val
+        });
+      }
+      el.customAudioUrl.value = '';
+      loadAndPlayTrack(0);
+    };
+
+    el.audioHtml5.onended = playNextTrack;
+    el.audioHtml5.onerror = function () {
+      showToast('جاري محاولة الاتصال بالخادم الصوتي...');
+    };
+
+    /* Zen Mode Toggle */
+    el.zenModeBtn.onclick = function () {
+      appState.zenMode = true;
+      el.topBar.classList.add('hidden');
+      el.bgDrawer.classList.add('hidden');
+      el.audioPlayerDock.classList.add('hidden');
+      el.exitZenBtn.classList.remove('hidden');
+    };
+
+    el.exitZenBtn.onclick = function () {
+      appState.zenMode = false;
+      el.topBar.classList.remove('hidden');
+      el.audioPlayerDock.classList.remove('hidden');
+      el.exitZenBtn.classList.add('hidden');
+    };
+
+    /* PS4 Controller & Keyboard Shortcuts (Left/Right = Skip 10s, Space = Play/Pause) */
+    document.addEventListener('keydown', function (e) {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.keyCode === 32) {
+        e.preventDefault();
+        toggleAudioPlayPause();
+      } else if (e.keyCode === 39) {
+        skipAudioBy(10);
+      } else if (e.keyCode === 37) {
+        skipAudioBy(-10);
+      }
     });
-    setTimeout(()=>context.close(),1800);
-  } catch (_) {}
-}
-$('#tgo').onclick=tstart; $('#trs').onclick=treset;
 
-/* إخفاء الواجهة تلقائيًا */
-let idleTimer;
-function wake(){
-  document.body.classList.remove('idle'); clearTimeout(idleTimer);
-  idleTimer=setTimeout(()=>{
-    const focused=document.activeElement && document.activeElement.tagName==='INPUT';
-    if(!document.querySelector('.panel.on')&&!focused)document.body.classList.add('idle');
-  },6000);
-}
-['mousemove','touchstart','keydown','click'].forEach(name=>addEventListener(name,wake,{passive:true}));
-['contextmenu','dragstart'].forEach(name=>document.addEventListener(name,event=>{if(event.target.tagName!=='INPUT'&&event.target.tagName!=='TEXTAREA')event.preventDefault();}));
-wake();
-render('bg'); render('au'); setBg(cur.bg);
-</script>
+    /* Initial Boot */
+    updateLiteModeUI();
+    renderBgScenes();
+    renderTracksList();
+    if (appState.liteMode) {
+      showToast('تم تفعيل وضع PS4 السريع تلقائياً لأفضل أداء');
+    }
+  </script>
 </body>
-</html>
+  </html>
